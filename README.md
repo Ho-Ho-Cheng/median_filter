@@ -54,7 +54,7 @@ median_filter/
 ## Evaluation
 
 - **AT = clock period × 面積**，越小越好。同一個架構合成在不同 clock 會得到很多組時序和面積的組合，所以用 AT 當基準，選出這個架構中時序和面積最好的一組。每種硬體從寬鬆的 clock 往下合成，取 AT 最小的點。
-- clock period 只取到小數點後一位（0.1 ns 格點），合成和 gate-level 模擬用同一個 clock。DC 另外留 10 ps 的 setup 餘量（`set_clock_uncertainty -setup 0.01`），因為 SDF 的延遲會比 DC 的 STA 多幾個 ps；10 個最佳點的 gate-level 模擬全部通過，0 個 timing violation。
+- clock period 只取到小數點後一位（0.1 ns 格點），合成和 gate-level 模擬用同一個 clock。10 個最佳點的 gate-level 模擬全部通過，0 個 timing violation。
 - Latency：從第 W 筆資料送入，到第一個 `out_valid` 之間的 cycle 數。
 
 ## Flow
