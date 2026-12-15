@@ -27,7 +27,7 @@ mkdir -p Report Netlist
 bash "$(command -v dc_shell)" -x "set_host_options -max_cores $CORES; set DESIGN $DESIGN; set TAG $TAG; set DEFINES {W$W}; set CYCLE $CYCLE" -f syn.tcl -output_log_file syn_${TAG}.log > /dev/null
 rm -rf WORK_${TAG}
 
-# Print the result (02_sweep reads this line)
+# Print the result
 [ -f Report/${TAG}.timing ] || { echo "$TAG: no timing report, see syn_${TAG}.log"; exit 1; }
 SLACK=$(awk '/slack \(/ {print $NF; exit}' Report/${TAG}.timing)
 AREA=$(awk '/Total cell area/ {print $4}' Report/${TAG}.area)
