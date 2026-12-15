@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : MEDIAN_SORT_PIPE
+Version: O-2018.06
+Date   : Mon Dec 14 23:15:27 2026
+****************************************
+
+Library(s) Used:
+
+    slow (File: /usr/cad/cell_library/CBDK_IC_Contest_v2.5/SynopsysDC/db/slow.db)
+
+Number of ports:                           28
+Number of nets:                          4501
+Number of cells:                         4106
+Number of combinational cells:           3617
+Number of sequential cells:               489
+Number of macros/black boxes:               0
+Number of buf/inv:                        844
+Number of references:                     149
+
+Combinational area:              33117.971197
+Buf/Inv area:                     3649.409956
+Noncombinational area:           18338.709263
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 51456.680459
+Total area:                 undefined
+1

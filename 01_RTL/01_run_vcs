@@ -1,0 +1,37 @@
+#!/bin/bash
+# Usage: ./01_run_vcs [SORT|SORT_PIPE|OET|INSERT|INSERT_OPT] [W] [DEFINE]
+#   DEFINE  extra define, e.g. DUMP to dump fsdb
+# All combinations:
+# ./01_run_vcs SORT       15
+# ./01_run_vcs SORT_PIPE  15
+# ./01_run_vcs OET        15
+# ./01_run_vcs INSERT     15
+# ./01_run_vcs INSERT_OPT 15
+# ./01_run_vcs SORT       63
+# ./01_run_vcs SORT_PIPE  63
+# ./01_run_vcs OET        63
+# ./01_run_vcs INSERT     63
+# ./01_run_vcs INSERT_OPT 63
+# ./01_run_vcs SORT_PIPE  63 DUMP
+cd "$(dirname "$0")" || exit 1
+CIRCUIT=${1:-SORT}
+case $CIRCUIT in SORT|SORT_PIPE|OET|INSERT|INSERT_OPT) ;; *) echo "CIRCUIT must be SORT, SORT_PIPE, OET, INSERT or INSERT_OPT"; exit 1 ;; esac
+W=${2:-15}
+case $W in 15|63) ;; *) echo "W must be 15 or 63"; exit 1 ;; esac
+DEFINE=$3
+TAG=MEDIAN_${CIRCUIT}_W${W}
+
+CORES=4
+VERDI=/usr/cad/synopsys/verdi/cur
+DW_SIM=/usr/cad/synopsys/synthesis/cur/dw/sim_ver
+export FSDB_NO_SIM_VERSION_INFO=1   # lab Verdi 2018.09 dumper is older than VCS 2022.06: hide the version banner
+
+# vcs is a #!/bin/sh -h script; Ubuntu /bin/sh is dash, so run it with bash
+bash "$(command -v vcs)" -timescale=1ns/1fs -j$CORES -sverilog +v2k -full64 -Mupdate -R \
+  -debug_access+all \
+  -y $DW_SIM +libext+.v \
+  -P $VERDI/share/PLI/VCS/linux64/novas.tab $VERDI/share/PLI/VCS/linux64/pli.a \
+  +define+RTL +define+$CIRCUIT +define+W$W ${DEFINE:++define+$DEFINE} +notimingchecks \
+  -l vcs_${TAG}.log -o simv_${TAG} -Mdir=csrc_${TAG} \
+  TESTBED.sv
+

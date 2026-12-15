@@ -1,0 +1,55 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'MEDIAN_OET' contains 2 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : MEDIAN_OET
+Version: O-2018.06
+Date   : Mon Dec 14 23:14:49 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: slow   Library: slow
+Wire Load Model Mode: top
+
+  Startpoint: stage_reg[4][2][0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: stage_reg[5][1][0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  stage_reg[4][2][0]/CK (DFFRX4)           0.00 #     0.00 r
+  stage_reg[4][2][0]/Q (DFFRX4)            0.44       0.44 f
+  U6225/Y (AOI2BB2X2)                      0.18       0.62 f
+  U5551/Y (OAI21X1)                        0.15       0.77 r
+  U6215/Y (NAND3X2)                        0.09       0.87 f
+  U9274/Y (AOI21X2)                        0.16       1.02 r
+  U9277/Y (OAI22X4)                        0.12       1.14 f
+  U6100/Y (BUFX12)                         0.14       1.29 f
+  U7279/Y (MXI2X1)                         0.12       1.40 r
+  stage_reg[5][1][0]/D (DFFRX4)            0.00       1.40 r
+  data arrival time                                   1.40
+
+  clock clk (rise edge)                    1.60       1.60
+  clock network delay (ideal)              0.00       1.60
+  clock uncertainty                       -0.01       1.59
+  stage_reg[5][1][0]/CK (DFFRX4)           0.00       1.59 r
+  library setup time                      -0.19       1.40
+  data required time                                  1.40
+  -----------------------------------------------------------
+  data required time                                  1.40
+  data arrival time                                  -1.40
+  -----------------------------------------------------------
+  slack (MET)                                         0.00
+
+
+1

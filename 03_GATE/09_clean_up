@@ -1,0 +1,3 @@
+#!/bin/bash
+cd "$(dirname "$0")" || exit 1
+rm -rf MEDIAN_sim csrc* simv* INCA_libs xcelium.d .simvision *.key *.log *.history *.fsdb *.vcd *.sdf.X nWaveLog verdiLog novas*

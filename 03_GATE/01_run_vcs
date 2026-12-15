@@ -1,0 +1,40 @@
+#!/bin/bash
+# Usage: ./01_run_vcs [SORT|SORT_PIPE|OET|INSERT|INSERT_OPT] [W] [CYCLE_ns] [DEFINE]
+#   simulates the netlist ../02_SYN/Netlist/MEDIAN_<CIRCUIT>_W<W>_T<CYCLE> at clock CYCLE
+#   DEFINE  extra define, e.g. DUMP to dump fsdb
+# All combinations, at the best cycle of each (run ../02_SYN/01_run_dc_shell with the same arguments first):
+# ./01_run_vcs SORT       15 10.2
+# ./01_run_vcs SORT_PIPE  15 4.1
+# ./01_run_vcs OET        15 1.6
+# ./01_run_vcs INSERT     15 2.2
+# ./01_run_vcs INSERT_OPT 15 2.1
+# ./01_run_vcs SORT       63 21.5
+# ./01_run_vcs SORT_PIPE  63 4.3
+# ./01_run_vcs OET        63 1.7
+# ./01_run_vcs INSERT     63 2.3
+# ./01_run_vcs INSERT_OPT 63 2.2
+# ./01_run_vcs SORT_PIPE  15 4.1 DUMP
+cd "$(dirname "$0")" || exit 1
+CIRCUIT=${1:-SORT}
+case $CIRCUIT in SORT|SORT_PIPE|OET|INSERT|INSERT_OPT) ;; *) echo "CIRCUIT must be SORT, SORT_PIPE, OET, INSERT or INSERT_OPT"; exit 1 ;; esac
+W=${2:-15}
+case $W in 15|63) ;; *) echo "W must be 15 or 63"; exit 1 ;; esac
+CYCLE=$(printf "%.2f" ${3:-10.0} | sed 's/\(\.[0-9]\)0$/\1/')
+DEFINE=$4
+CORES=4
+CELL=/usr/cad/cell_library/CBDK_IC_Contest_v2.5/Verilog/tsmc13_neg.v
+VERDI=/usr/cad/synopsys/verdi/cur
+TAG=MEDIAN_${CIRCUIT}_W${W}_T${CYCLE}
+export FSDB_NO_SIM_VERSION_INFO=1   # lab Verdi 2018.09 dumper is older than VCS 2022.06: hide the version banner
+# SDF delays have fs resolution; the cell library is 1ns/1ps, so simulate everything at 1fs to match the STA
+
+[ -f ../02_SYN/Netlist/${TAG}_SYN.v ] || { echo "No netlist ${TAG}_SYN.v: run ../02_SYN/01_run_dc_shell $CIRCUIT $W $CYCLE first"; exit 1; }
+ln -sf ../02_SYN/Netlist/${TAG}_SYN.v   MEDIAN_SYN.v
+ln -sf ../02_SYN/Netlist/${TAG}_SYN.sdf MEDIAN_SYN.sdf
+
+bash "$(command -v vcs)" -timescale=1ns/1fs -override_timescale=1ns/1fs -j$CORES -sverilog +v2k -full64 -Mupdate -R \
+  -debug_access+all \
+  -P $VERDI/share/PLI/VCS/linux64/novas.tab $VERDI/share/PLI/VCS/linux64/pli.a \
+  -v $CELL +define+GATE +define+$CIRCUIT +define+W$W +define+CYCLE_TIME=$CYCLE ${DEFINE:++define+$DEFINE} +neg_tchk +maxdelays \
+  -l vcs_${TAG}.log -o simv \
+  TESTBED.sv

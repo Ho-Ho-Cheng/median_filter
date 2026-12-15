@@ -1,0 +1,38 @@
+#!/bin/bash
+# Usage: ./01_run_dc_shell [SORT|SORT_PIPE|OET|INSERT|INSERT_OPT] [W] [CYCLE_ns]
+# All combinations, at the best cycle of each (see ../04_REPORT/result.md):
+# ./01_run_dc_shell SORT       15 10.2
+# ./01_run_dc_shell SORT_PIPE  15 4.1
+# ./01_run_dc_shell OET        15 1.6
+# ./01_run_dc_shell INSERT     15 2.2
+# ./01_run_dc_shell INSERT_OPT 15 2.1
+# ./01_run_dc_shell SORT       63 21.5
+# ./01_run_dc_shell SORT_PIPE  63 4.3
+# ./01_run_dc_shell OET        63 1.7
+# ./01_run_dc_shell INSERT     63 2.3
+# ./01_run_dc_shell INSERT_OPT 63 2.2
+# Files are named MEDIAN_<CIRCUIT>_W<W>_T<CYCLE> in Report/ and Netlist/.
+cd "$(dirname "$0")" || exit 1
+command -v dc_shell >/dev/null 2>&1 || { echo "dc_shell not found: run this on an IC server (Olympia / Lotso / Snoopy)"; exit 1; }
+CIRCUIT=${1:-SORT}
+case $CIRCUIT in SORT|SORT_PIPE|OET|INSERT|INSERT_OPT) ;; *) echo "CIRCUIT must be SORT, SORT_PIPE, OET, INSERT or INSERT_OPT"; exit 1 ;; esac
+W=${2:-15}
+case $W in 15|63) ;; *) echo "W must be 15 or 63"; exit 1 ;; esac
+CYCLE=$(printf "%.2f" ${3:-10.0} | sed 's/\(\.[0-9]\)0$/\1/')   # 1.70 -> 1.7
+DESIGN=MEDIAN_${CIRCUIT}
+TAG=${DESIGN}_W${W}_T${CYCLE}
+CORES=2
+
+mkdir -p Report Netlist
+bash "$(command -v dc_shell)" -x "set_host_options -max_cores $CORES; set DESIGN $DESIGN; set TAG $TAG; set DEFINES {W$W}; set CYCLE $CYCLE" -f syn.tcl -output_log_file syn_${TAG}.log > /dev/null
+rm -rf WORK_${TAG}
+
+# Print the result (02_sweep reads this line)
+[ -f Report/${TAG}.timing ] || { echo "$TAG: no timing report, see syn_${TAG}.log"; exit 1; }
+SLACK=$(awk '/slack \(/ {print $NF; exit}' Report/${TAG}.timing)
+AREA=$(awk '/Total cell area/ {print $4}' Report/${TAG}.area)
+FF=$(awk '/Sequential Cell Count/ {print $NF}' Report/${TAG}.qor)
+TIME=$(awk '/Overall Compile Wall Clock Time/ {print $NF}' Report/${TAG}.qor)
+MET=$(awk -v s=$SLACK 'BEGIN {print (s >= 0) ? "MET" : "VIOLATED"}')
+AT=$(awk -v c=$CYCLE -v a=$AREA 'BEGIN {printf "%.0f", c * a}')   # AT = clock period x area
+echo "$TAG: $MET slack $SLACK area $AREA ff $FF AT $AT (${TIME}s)"

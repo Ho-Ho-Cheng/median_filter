@@ -1,0 +1,69 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : MEDIAN_SORT_PIPE
+Version: O-2018.06
+Date   : Mon Dec 14 23:15:27 2026
+****************************************
+
+Operating Conditions: slow   Library: slow
+Wire Load Model Mode: top
+
+  Startpoint: layer3_d4_reg_reg[11][5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: layer4_d8_reg_reg[5][9]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  layer3_d4_reg_reg[11][5]/CK (DFFRX1)                    0.00       0.00 r
+  layer3_d4_reg_reg[11][5]/Q (DFFRX1)                     0.51       0.51 f
+  U4847/Y (AOI22X1)                                       0.11       0.61 r
+  U3286/Y (NAND4XL)                                       0.14       0.75 f
+  U4854/Y (OAI21X1)                                       0.16       0.91 r
+  U4860/Y (NAND3X1)                                       0.11       1.02 f
+  U4861/Y (NAND2X2)                                       0.09       1.11 r
+  U3160/Y (INVX3)                                         0.06       1.17 f
+  U3088/Y (INVX3)                                         0.10       1.27 r
+  U5444/Y (MXI2X1)                                        0.19       1.46 r
+  U5447/Y (INVXL)                                         0.11       1.58 f
+  U5455/Y (OAI21X1)                                       0.14       1.72 r
+  U5456/Y (NAND4X1)                                       0.13       1.85 f
+  U3605/Y (NAND3X1)                                       0.10       1.95 r
+  U5462/Y (NAND2BX1)                                      0.06       2.01 f
+  U4112/Y (OAI2BB1X2)                                     0.15       2.16 f
+  U5466/Y (NAND2X2)                                       0.07       2.23 r
+  U5467/Y (NAND2X4)                                       0.10       2.33 f
+  U3213/Y (BUFX8)                                         0.16       2.49 f
+  U6132/Y (MXI2X1)                                        0.17       2.66 f
+  U6134/Y (OAI21XL)                                       0.31       2.97 r
+  U6141/Y (NOR3X1)                                        0.12       3.09 f
+  U2710/Y (NOR2BX1)                                       0.16       3.25 r
+  U3784/Y (AOI2BB2X2)                                     0.11       3.35 f
+  U4700/CO (ACHCINX4)                                     0.19       3.54 r
+  U3339/Y (CLKMX2X2)                                      0.32       3.86 r
+  layer4_d8_reg_reg[5][9]/D (DFFRX1)                      0.00       3.86 r
+  data arrival time                                                  3.86
+
+  clock clk (rise edge)                                   4.10       4.10
+  clock network delay (ideal)                             0.00       4.10
+  clock uncertainty                                      -0.01       4.09
+  layer4_d8_reg_reg[5][9]/CK (DFFRX1)                     0.00       4.09 r
+  library setup time                                     -0.23       3.86
+  data required time                                                 3.86
+  --------------------------------------------------------------------------
+  data required time                                                 3.86
+  data arrival time                                                 -3.86
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

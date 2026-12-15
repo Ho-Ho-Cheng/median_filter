@@ -1,0 +1,24 @@
+# Files made by simulation and synthesis (each folder's ./09_clean_up removes them)
+
+# VCS / Verdi
+csrc*/
+simv*
+*.daidir/
+ucli.key
+*.fsdb
+*.vcd
+novas*
+verdiLog/
+nWaveLog/
+01_RTL/*.log
+
+# Design Compiler: netlists and SDF are large, make them with 02_SYN/01_run_dc_shell
+02_SYN/Netlist/
+02_SYN/WORK_*/
+02_SYN/alib-52/
+02_SYN/*.log
+02_SYN/*.svf
+
+# Links made by 03_GATE/01_run_vcs
+03_GATE/MEDIAN_SYN.v
+03_GATE/MEDIAN_SYN.sdf

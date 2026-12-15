@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : MEDIAN_OET
+Version: O-2018.06
+Date   : Tue Dec 15 00:00:16 2026
+****************************************
+
+Library(s) Used:
+
+    slow (File: /usr/cad/cell_library/CBDK_IC_Contest_v2.5/SynopsysDC/db/slow.db)
+
+Number of ports:                           28
+Number of nets:                        158412
+Number of cells:                       130078
+Number of combinational cells:          93887
+Number of sequential cells:             36191
+Number of macros/black boxes:               0
+Number of buf/inv:                      11896
+Number of references:                     174
+
+Combinational area:             869591.586509
+Buf/Inv area:                    53827.947860
+Noncombinational area:         1361241.795494
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:               2230833.382003
+Total area:                 undefined
+1

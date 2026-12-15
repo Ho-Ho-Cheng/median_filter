@@ -1,0 +1,53 @@
+#!/bin/bash
+# Open Verdi with a testbench's source and waveform (needs ssh -Y). Usage: ./04_verdi [module] [CIRCUIT] [W] [xxx.rc]
+#   (e.g. ./04_verdi SORT_PIPE 63 after ./01_run_vcs SORT_PIPE 63 DUMP)
+# Prints the module table first; with several modules and none given, asks for a number (Enter = newest fsdb).
+# No rc given: the newest *.rc saved from that fsdb.
+cd "$(dirname "$0")" || exit 1
+DW_SIM=/usr/cad/synopsys/synthesis/cur/dw/sim_ver
+OPTS="+define+RTL -y $DW_SIM +libext+.v"
+# One line per testbench: module, source for Verdi (file or .f list), fsdb named by its $fsdbDumpfile
+MODULES="
+MEDIAN   TESTBED.sv  MEDIAN.fsdb
+"
+MOD= RC= DEFINE= BAD=
+for a in "$@"; do
+  case $a in
+    *.rc) RC=$a ;;
+    15|63) DEFINE="$DEFINE +define+W$a" ;;
+    *) if echo "$MODULES" | awk '{print $1}' | grep -qx -- "$a"; then MOD=$a; else DEFINE="$DEFINE +define+$a"; fi ;;
+  esac
+done
+# *.rc saved from fsdb $1, newest first (novas.rc is Verdi's own settings; X_SYN.fsdb also takes rc saved from X.fsdb)
+rc_of() { ls *.rc 2>/dev/null | grep -vx novas.rc | xargs -r grep -l -e "/$1\"" -e "/${1/_SYN./.}\"" | xargs -r ls -t; }
+# Default module: the one whose fsdb is newest
+GIVEN=$MOD
+if [ -z "$MOD" ]; then
+  NEWEST=$(echo "$MODULES" | awk 'NF{print $3}' | xargs -r ls -t 2>/dev/null | head -1)
+  [ -n "$NEWEST" ] && MOD=$(echo "$MODULES" | awk -v f="$NEWEST" 'NF && $3==f {print $1; exit}')
+fi
+echo "     module  fsdb                      saved signals (*.rc, newest first)"
+echo "$MODULES" | awk 'NF' | while read -r m s f; do
+  i=$((i+1))
+  if [ -f "$f" ]; then r=$(rc_of "$f" | tr '\n' ' '); r=${r:--}; else r="(no fsdb yet: simulate with DUMP)"; fi
+  printf '%s %d) %-6s  %-24s  %s\n' "$([ "$m" = "$MOD" ] && echo '>' || echo ' ')" $i "$m" "$f" "$r"
+done
+echo "Usage: ./04_verdi [module] [CIRCUIT] [W] [xxx.rc]"
+[ -n "$BAD" ] && exit 1
+# Several modules and none given: ask for a number (Enter = the > one); skipped when not run from a terminal
+N=$(echo "$MODULES" | awk 'NF' | wc -l)
+if [ -z "$GIVEN" ] && [ "$N" -gt 1 ] && [ -t 0 ]; then
+  read -r -p "Select module [1-$N, Enter = ${MOD:-none}]: " k
+  if [ -n "$k" ]; then
+    MOD=$(echo "$MODULES" | awk -v k="$k" 'NF { i++; if (i == k || $1 == k) print $1 }')
+    [ -n "$MOD" ] || { echo "No module $k"; exit 1; }
+  fi
+fi
+read -r _ SRC FSDB <<< "$(echo "$MODULES" | awk -v m="$MOD" 'NF && $1==m')"
+[ -f "$FSDB" ] || { echo "No fsdb to open: run the simulation with DUMP first"; exit 1; }
+[ -z "$RC" ] && RC=$(rc_of "$FSDB" | head -1)
+if [ -n "$RC" ]; then [ -f "$RC" ] || { echo "No such file: $RC"; exit 1; }; fi
+echo "Open $FSDB${RC:+, restore signals from $RC}"
+case $SRC in *.f) SRC="-f $SRC" ;; esac
+# verdi is a #!/bin/sh script; run it with bash like vcs. Background (&) so the terminal stays free
+bash "$(command -v verdi)" -ssf $FSDB -sv $SRC -nologo $OPTS $DEFINE +v2k -autoalias ${RC:+-sswr "$RC"} &

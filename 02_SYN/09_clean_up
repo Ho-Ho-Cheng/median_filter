@@ -1,0 +1,3 @@
+#!/bin/bash
+cd "$(dirname "$0")" || exit 1
+rm -rf Netlist/* Report/* *.log *.pvl *.syn *.mr *.svf *.ddc dwsvf* WORK WORK_*

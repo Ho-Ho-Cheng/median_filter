@@ -1,0 +1,29 @@
+#!/bin/bash
+# Check synthesis result. Usage: ./08_check [SORT|SORT_PIPE|OET|INSERT|INSERT_OPT] [W] [CYCLE_ns]
+# ./08_check SORT_PIPE 15 4.1
+# ./08_check INSERT 15 2.2
+cd "$(dirname "$0")" || exit 1
+TAG=MEDIAN_${1:-SORT}_W${2:-15}_T$(printf "%.2f" ${3:-10.0} | sed 's/\(\.[0-9]\)0$/\1/')
+LOG=syn_${TAG}.log
+[ -f $LOG ] || { echo "$LOG not found: run ./01_run_dc_shell first"; exit 1; }
+
+RED='\033[0;31m'; GREEN='\033[0;32m'; NC='\033[m'
+FAIL=0
+check() { # name, count
+	if [ "$2" -eq 0 ]; then echo -e "${GREEN}[PASS]${NC} $1"; else echo -e "${RED}[FAIL]${NC} $1 ($2)"; FAIL=1; fi
+}
+
+check "no latch"          $(grep -cE '\|\s*Latch\s*\|' $LOG)
+check "no width mismatch" $(grep -ciE 'width mismatch|mismatch|truncat' $LOG)
+check "no error"          $(grep -cE '^Error' $LOG)
+check "timing met"        $(grep -c 'VIOLATED' Report/${TAG}.timing)
+
+AREA=$(awk '/Total cell area/ {print $4}' Report/${TAG}.area)
+NAND=$(awk '/^NAND2 area:/ {print $NF}' $LOG)
+echo "  design     : $TAG"
+echo "  cycle      : $(awk '/^CYCLE:/ {print $2}' $LOG) ns"
+echo "  slack      : $(awk '/slack \(/ {print $NF; exit}' Report/${TAG}.timing)"
+echo "  area       : $AREA"
+echo "  gate count : $(awk -v a=$AREA -v n=$NAND 'BEGIN {printf "%.0f", a/n}') (NAND2 = $NAND)"
+echo "  power      : $(awk '$1 == "Total" && $2 ~ /^[0-9]/ {print $(NF-1), $NF}' Report/${TAG}.power)"
+exit $FAIL

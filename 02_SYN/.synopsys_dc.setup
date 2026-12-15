@@ -1,0 +1,10 @@
+# Library setup: pick one row from the cell library table
+set DB_DIR     /usr/cad/cell_library/CBDK_IC_Contest_v2.5/SynopsysDC/db   ;# TSMC 0.13um
+set DB         slow.db                                                   ;# slow corner
+set NAND2_CELL slow/NAND2X1                                              ;# gate count unit
+set DC_ROOT    /usr/cad/synopsys/synthesis/cur
+
+set search_path       "../01_RTL $DB_DIR $DC_ROOT/libraries/syn $DC_ROOT/dw $search_path"
+set synthetic_library {dw_foundation.sldb}
+set link_library      "* dw_foundation.sldb standard.sldb $DB"
+set target_library    "$DB"

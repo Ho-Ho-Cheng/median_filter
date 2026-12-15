@@ -1,0 +1,84 @@
+ 
+****************************************
+Report : qor
+Design : MEDIAN_OET
+Version: O-2018.06
+Date   : Tue Dec 15 00:00:16 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               9.00
+  Critical Path Length:          1.47
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      1.70
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.04
+  Total Hold Violation:         -0.04
+  No. of Hold Violations:        1.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:             130078
+  Buf/Inv Cell Count:           11896
+  Buf Cell Count:                 338
+  Inv Cell Count:               11558
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     93887
+  Sequential Cell Count:        36191
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   869591.586509
+  Noncombinational Area:
+                       1361241.795494
+  Buf/Inv Area:          53827.947860
+  Total Buffer Area:          4177.30
+  Total Inverter Area:       49650.65
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:           2230833.382003
+  Design Area:         2230833.382003
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:        158412
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: Olympia
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                   28.03
+  Logic Optimization:                111.84
+  Mapping Optimization:              291.00
+  -----------------------------------------
+  Overall Compile Time:              631.12
+  Overall Compile Wall Clock Time:   503.45
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.04  TNS: 0.04  Number of Violating Paths: 1
+
+  --------------------------------------------------------------------
+
+
+1

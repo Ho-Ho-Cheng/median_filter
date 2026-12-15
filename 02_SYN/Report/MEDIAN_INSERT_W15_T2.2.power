@@ -1,0 +1,49 @@
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : MEDIAN_INSERT
+Version: O-2018.06
+Date   : Mon Dec 14 23:13:25 2026
+****************************************
+
+
+Library(s) Used:
+
+    slow (File: /usr/cad/cell_library/CBDK_IC_Contest_v2.5/SynopsysDC/db/slow.db)
+
+
+Operating Conditions: slow   Library: slow
+Wire Load Model Mode: top
+
+
+Global Operating Voltage = 1.08 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+  Cell Internal Power  =   2.8909 mW   (95%)
+  Net Switching Power  = 166.6684 uW    (5%)
+                         ---------
+Total Dynamic Power    =   3.0576 mW  (100%)
+
+Cell Leakage Power     =  14.0180 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
+register           2.7752        4.7575e-02        8.2324e+06            2.8310  (  92.17%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational      0.1157            0.1191        5.7856e+06            0.2406  (   7.83%)
+--------------------------------------------------------------------------------------------------
+Total              2.8909 mW         0.1667 mW     1.4018e+07 pW         3.0716 mW
+1

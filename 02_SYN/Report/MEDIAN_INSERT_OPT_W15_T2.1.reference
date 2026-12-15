@@ -1,0 +1,135 @@
+ 
+****************************************
+Report : reference
+Design : MEDIAN_INSERT_OPT
+Version: O-2018.06
+Date   : Mon Dec 14 23:13:42 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1             slow           6.789600       2     13.579200  
+AND2X2             slow           6.789600      11     74.685599  
+AND2X4             slow          10.184400       2     20.368799  
+AND2XL             slow           6.789600       1      6.789600  
+AND3X1             slow           8.487000       1      8.487000  
+AND3X4             slow          11.881800       5     59.408998  
+AO21X1             slow           8.487000       1      8.487000  
+AO21X2             slow          10.184400       1     10.184400  
+AO22X1             slow          10.184400     147   1497.106742  
+AO22X2             slow          11.881800       1     11.881800  
+AO22X4             slow          15.276600       4     61.106400  
+AOI2BB1X1          slow           8.487000       4     33.948002  
+AOI2BB1X2          slow          10.184400       1     10.184400  
+AOI2BB1X4          slow          16.974001       1     16.974001  
+AOI2BB2X1          slow          10.184400     100   1018.439960  
+AOI2BB2X2          slow          15.276600       4     61.106400  
+AOI2BB2X4          slow          25.461000       3     76.383001  
+AOI21X1            slow           8.487000      34    288.558016  
+AOI21X2            slow          13.579200       4     54.316799  
+AOI21X4            slow          18.671400       7    130.699800  
+AOI21XL            slow           8.487000      34    288.558016  
+AOI22X1            slow          10.184400      15    152.765994  
+AOI22XL            slow          10.184400      50    509.219980  
+AOI31X1            slow          10.184400       1     10.184400  
+AOI31XL            slow          10.184400      11    112.028396  
+AOI211X1           slow           8.487000       1      8.487000  
+AOI211XL           slow           8.487000       1      8.487000  
+BUFX2              slow           6.789600       1      6.789600  
+BUFX4              slow           8.487000       7     59.409003  
+BUFX12             slow          16.974001       1     16.974001  
+CLKAND2X3          slow           8.487000       4     33.948002  
+CLKAND2X8          slow          15.276600       1     15.276600  
+CLKINVX1           slow           3.394800      23     78.080399  
+CLKINVX2           slow           5.092200       3     15.276599  
+CLKINVX3           slow           5.092200       2     10.184400  
+DFFRHQX1           slow          35.645401       1     35.645401  n
+DFFRHQX2           slow          37.342800       1     37.342800  n
+DFFRX1             slow          32.250599     241   7772.394337  n
+DFFRX2             slow          37.342800      91   3398.194813  n
+DFFRX4             slow          47.527199      54   2566.468735  n
+DFFSX1             slow          30.553200       1     30.553200  n
+DFFSX2             slow          35.645401       2     71.290802  n
+INVX1              slow           3.394800      18     61.106399  
+INVX2              slow           5.092200       2     10.184400  
+INVX3              slow           5.092200      21    106.936196  
+INVX4              slow           6.789600      13     88.264799  
+INVX6              slow           8.487000       7     59.409003  
+INVX12             slow          13.579200       1     13.579200  
+INVXL              slow           3.394800     100    339.479995  
+MX2X1              slow          13.579200      12    162.950397  
+MXI2X1             slow          11.881800       1     11.881800  
+NAND2BX1           slow           6.789600       5     33.947999  
+NAND2BX2           slow          10.184400      10    101.843996  
+NAND2BX4           slow          15.276600       8    122.212799  
+NAND2X1            slow           5.092200      47    239.333391  
+NAND2X2            slow           8.487000      31    263.097014  
+NAND2X4            slow          11.881800      10    118.817997  
+NAND2X6            slow          16.974001       6    101.844006  
+NAND2X8            slow          20.368799       1     20.368799  
+NAND2XL            slow           5.092200     161    819.844168  
+NAND3BX1           slow           8.487000       3     25.461001  
+NAND3BX2           slow          11.881800       1     11.881800  
+NAND3X1            slow           6.789600      43    291.952796  
+NAND3X2            slow          11.881800      25    297.044992  
+NAND3X4            slow          16.974001       2     33.948002  
+NAND3X6            slow          25.461000       1     25.461000  
+NAND3X8            slow          33.948002       1     33.948002  
+NAND3XL            slow           6.789600      95    645.011990  
+NAND4X1            slow           8.487000       3     25.461001  
+NAND4XL            slow           8.487000       1      8.487000  
+NOR2BX1            slow           6.789600       4     27.158400  
+NOR2BX2            slow          10.184400       2     20.368799  
+NOR2BX4            slow          13.579200       5     67.895999  
+NOR2X1             slow           5.092200     100    509.219980  
+NOR2X2             slow           8.487000      20    169.740009  
+NOR2X4             slow          11.881800       9    106.936197  
+NOR2X6             slow          15.276600       2     30.553200  
+NOR2XL             slow           5.092200     222   1130.468356  
+NOR3X1             slow           6.789600      35    237.635996  
+NOR3X2             slow          10.184400      10    101.843996  
+NOR3X4             slow          20.368799       6    122.212795  
+NOR3XL             slow           6.789600      66    448.113593  
+NOR4X1             slow           8.487000      16    135.792007  
+NOR4XL             slow           8.487000       5     42.435002  
+OA21X4             slow          13.579200       3     40.737599  
+OA21XL             slow           8.487000       2     16.974001  
+OA22X1             slow          10.184400       3     30.553199  
+OA22X2             slow          11.881800       1     11.881800  
+OAI2BB1X1          slow           8.487000      10     84.870005  
+OAI2BB1X2          slow          11.881800       8     95.054398  
+OAI2BB1X4          slow          15.276600       6     91.659599  
+OAI2BB1XL          slow           8.487000       2     16.974001  
+OAI2BB2X1          slow          11.881800       7     83.172598  
+OAI2BB2XL          slow          10.184400      16    162.950394  
+OAI21X1            slow           8.487000      34    288.558016  
+OAI21X2            slow          13.579200       9    122.212798  
+OAI21X4            slow          18.671400       3     56.014200  
+OAI21XL            slow           6.789600      99    672.170390  
+OAI22X1            slow          10.184400      31    315.716388  
+OAI22X2            slow          16.974001       3     50.922003  
+OAI22X4            slow          23.763599       2     47.527199  
+OAI22XL            slow           8.487000     100    848.700047  
+OAI211X1           slow           8.487000      52    441.324024  
+OAI211XL           slow           8.487000      93    789.291043  
+OAI222X1           slow          15.276600       2     30.553200  
+OAI222XL           slow          13.579200      19    258.004796  
+OR2X1              slow           6.789600       2     13.579200  
+OR2X4              slow          10.184400       2     20.368799  
+OR2X8              slow          16.974001       1     16.974001  
+OR2XL              slow           6.789600       1      6.789600  
+OR3X2              slow          10.184400       2     20.368799  
+-----------------------------------------------------------------------------
+Total 111 references                                30558.291763
+1
